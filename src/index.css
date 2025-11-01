@@ -1,0 +1,95 @@
+/* src/index.css */
+
+/* 1. Import Tailwind's base, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. Optional: Custom Global Styles (feel free to tweak) */
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  /* Reusable card style */
+  .card {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 p-6;
+  }
+
+  /* Print-optimized table cells */
+  .print-cell {
+    @apply p-2 border border-gray-300 text-xs text-center;
+  }
+
+  .print-header {
+    @apply bg-gray-100 font-bold text-gray-700;
+  }
+}
+
+@layer utilities {
+  /* Hide on print */
+  .no-print {
+    @apply print:hidden;
+  }
+
+  /* Show only on print */
+  .print-only {
+    @apply hidden print:block;
+  }
+
+  /* Page break for printing */
+  .page-break {
+    @apply print:break-before-page;
+  }
+}
+
+/* 3. Print Styles (Critical for your Print Button) */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .card,
+  .shadow-lg,
+  .border,
+  .rounded-xl {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    border-radius: 0 !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    border: 1px solid #999 !important;
+    padding: 6px 4px !important;
+    font-size: 9pt !important;
+    text-align: center !important;
+  }
+
+  th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold !important;
+  }
+
+  /* Force landscape */
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}

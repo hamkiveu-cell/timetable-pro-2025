@@ -1,0 +1,11 @@
+{
+  "name": "Timetable Pro",
+  "short_name": "Timetable",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F3F4F6",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {"src": "favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon"}
+  ]
+}
